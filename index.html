@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalender Kegiatan Mahasiswa</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <h1>Kalender Kegiatan Mahasiswa</h1>
+      <p>Cari kegiatan kampus yang sesuai dengan minatmu.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="kontrol" aria-label="Pencarian dan filter">
+      <input type="search" id="cari" placeholder="Cari kegiatan berdasarkan kata kunci…" aria-label="Cari kegiatan">
+      <div class="filter" role="group" aria-label="Filter kategori">
+        <button type="button" class="chip" data-kategori="Semua" aria-pressed="true">Semua</button>
+        <button type="button" class="chip" data-kategori="Pengembangan diri" aria-pressed="false">Pengembangan diri</button>
+        <button type="button" class="chip" data-kategori="Akademik" aria-pressed="false">Akademik</button>
+        <button type="button" class="chip" data-kategori="Sosial" aria-pressed="false">Sosial</button>
+      </div>
+    </section>
+
+    <p id="status" class="status" aria-live="polite"></p>
+    <section id="kartu" class="kartu" aria-label="Daftar kegiatan"></section>
+
+    <div class="bawah">
+      <section class="panel">
+        <h2>Jadwal kegiatan</h2>
+        <table>
+          <thead><tr><th>Kegiatan</th><th>Waktu</th><th>Lokasi</th></tr></thead>
+          <tbody id="jadwal"></tbody>
+        </table>
+      </section>
+
+      <section class="panel" id="bagianForm">
+        <h2>Sampaikan minatmu</h2>
+        <form id="formMinat" novalidate>
+          <div class="baris">
+            <div class="field">
+              <label for="nama">Nama</label>
+              <input id="nama" name="nama" placeholder="Nama lengkap" autocomplete="name">
+              <small id="err-nama"></small>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="nama@email.com" autocomplete="email">
+              <small id="err-email"></small>
+            </div>
+          </div>
+          <div class="field">
+            <label for="topik">Topik</label>
+            <select id="topik" name="topik">
+              <option value="">Pilih topik</option>
+              <option value="pendaftaran">Pendaftaran</option>
+              <option value="kolaborasi">Kolaborasi</option>
+              <option value="informasi jadwal">Informasi jadwal</option>
+            </select>
+            <small id="err-topik"></small>
+          </div>
+          <div class="field">
+            <label for="pesan">Pesan</label>
+            <textarea id="pesan" name="pesan" rows="3" placeholder="Tulis pesanmu…"></textarea>
+            <small id="err-pesan"></small>
+          </div>
+          <button type="submit" class="tombol">Kirim minat</button>
+          <p id="sukses" class="sukses" role="status"></p>
+        </form>
+      </section>
+    </div>
+    <p class="catatan">Seluruh data merupakan data simulasi praktikum.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
